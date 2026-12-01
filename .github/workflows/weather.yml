@@ -3,6 +3,9 @@ on:
   schedule:
     - cron: "15 21,2,8,11 * * *"   # 日本時間 6:15 / 11:15 / 17:15 / 20:15（気象庁の発表のあと）
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["make_weather.py", ".github/workflows/weather.yml"]
 permissions:
   contents: write
 jobs:
