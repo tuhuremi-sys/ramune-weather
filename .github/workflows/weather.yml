@@ -1,0 +1,22 @@
+name: weather
+on:
+  schedule:
+    - cron: "15 21,2,8,11 * * *"   # 日本時間 6:15 / 11:15 / 17:15 / 20:15（気象庁の発表のあと）
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python make_weather.py 130000 東京
+      - run: |
+          git config user.name "weather-bot"
+          git config user.email "weather-bot@users.noreply.github.com"
+          git add docs/weather.json
+          git diff --cached --quiet || git commit -m "update weather"
+          git push
